@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Instagram Tailwind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <a href="#" class="sidebar-brand">Instagram</a>
+
+        <ul class="sidebar-menu">
+            <li>
+                <input type="radio" name="menu" id="home">
+                <label for="home"><span class="icon"><i class="bi bi-house"></i></span><span
+                        class="text">Home</span></label>
+            </li>
+            <li>
+                <input type="radio" name="menu" id="search">
+                <label for="search"><span class="icon"><i class="bi bi-search"></i></span><span
+                        class="text">Search</span></label>
+            </li>
+            <li>
+                <input type="radio" name="menu" id="explore">
+                <label for="explore"><span class="icon"><i class="bi bi-compass"></i></span><span
+                        class="text">Explore</span></label>
+            </li>
+            <li>
+                <input type="radio" name="menu" id="reels">
+                <label for="reels"><span class="icon"><i class="bi bi-collection-play"></i></span><span
+                        class="text">Reels</span></label>
+            </li>
+            <li>
+                <input type="radio" name="menu" id="messages">
+                <label for="messages">
+                    <span class="icon"><i class="bi bi-chat"></i></span>
+                    <span class="text">Messages</span>
+                    <span class="notification-badge">9+</span>
+                </label>
+            </li>
+            <li>
+                <input type="radio" name="menu" id="notifications">
+                <label for="notifications">
+                    <span class="icon"><i class="bi bi-heart"></i></span>
+                    <span class="text">Notifications</span>
+                    <span class="notification-badge"></span>
+                </label>
+            </li>
+            <li>
+                <input type="radio" name="menu" id="create">
+                <label for="create"><span class="icon"><i class="bi bi-plus-square"></i></span><span
+                        class="text">Create</span></label>
+            </li>
+            <li>
+                <input type="radio" name="menu" id="profile" checked>
+                <label for="profile">
+                    <span class="icon"><img src="IMAGES/HIGHLIGHT/Foto Profil Utama.jpeg" alt="Profile"
+                            class="sidebar-profile-img"></span>
+                    <span class="text">Profile</span>
+                </label>
+            </li>
+
+            <li x-data="{ open: false }" class="relative">
+                <input type="radio" name="menu" id="more">
+                <label for="more" class="dropdown-toggle" @click="open = !open">
+                    <span class="icon"><i class="bi bi-list"></i></span><span class="text">More</span>
+                </label>
+
+                <!-- Dropup "More" -->
+                <ul x-show="open" @click.away="open = false"
+                    class="absolute bottom-full left-0 mb-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-2 text-sm"
+                    style="display: none;">
+                    <li>
+                        <a class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                            href="#">
+                            Settings
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                            href="#">
+                            <i class="bi bi-clock-history"></i>
+                            Your activity
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                            href="#">
+                            <i class="bi bi-bookmark"></i>
+                            Saved
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                            href="#">
+                            <i class="bi bi-moon"></i>
+                            Switch appearance
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                            href="#">
+                            <i class="bi bi-flag"></i>
+                            Report a problem
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                            href="#">
+                            <i class="bi bi-threads"></i>
+                            Threads
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                            href="#">
+                            <i class="bi bi-person"></i>
+                            Switch accounts
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                            href="#">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Log out
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <input type="radio" name="menu" id="meta">
+                <label for="meta"><span class="icon"><i class="bi bi-meta"></i></span><span class="text">Also from
+                        Meta</span></label>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="max-w-[1250px] mx-auto px-4">
+            <section class="profile-header">
+                <div class="flex flex-wrap items-center">
+                    <div class="w-full lg:w-1/3 md:w-1/3 text-center mb-4 md:mb-0">
+                        <div class="profile-image-container">
+                            <div class="speech-bubble">Note...</div>
+                            <img src="IMAGES/HIGHLIGHT/Foto Profil Utama.jpeg" alt="Foto Profil Instagram"
+                                class="profile-image">
+                        </div>
+                    </div>
+
+                    <div class="w-full lg:w-2/3 md:w-2/3">
+                        <div class="profile-info">
+
+                            <div class="flex items-center mb-3">
+                                <h1 class="mb-0 mr-3">
+                                    irfaanmhd__
+                                    <i class="bi bi-patch-check-fill ml-2" style="color: #0095f6; font-size: 20px;"></i>
+                                </h1>
+
+                                <div class="flex items-center gap-2">
+                                    <button type="button" class="btn-profile rounded">
+                                        Edit Profile
+                                    </button>
+
+                                    <button type="button" class="btn-profile rounded">
+                                        View Archive
+                                    </button>
+
+                                    <button type="button" class="p-0 flex items-center justify-center"
+                                        style="background:transparent; border:0; padding:6px;">
+                                        <i class="bi bi-gear-fill" style="color:black; font-size:18px;"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+
+                            <div class="stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">12</span>
+                                    <span class="stat-label">post</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">576</span>
+                                    <span class="stat-label">followers</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">465</span>
+                                    <span class="stat-label">following</span>
+                                </div>
+                            </div>
+
+                            <div class="bio">
+                                <div class="bio-name">Irfan</div>
+                                <div class="mb-2">"Level up terbaik lahir dari cacian orang lain."</div>
+                                <a href="https://github.com/irfaankw" class="bio-link">Github.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="highlights">
+                <div class="flex flex-wrap">
+                    <div class="w-full">
+                        <div class="flex gap-9 overflow-auto ml-[70px]">
+                            <div class="highlight-item">
+                                <div class="highlight-circle">
+                                    <img src="IMAGES/HIGHLIGHT/Highlight Satu.jpeg" alt="Highlight Satu">
+                                </div>
+                                <span class="highlight-label">me</span>
+                            </div>
+                            <div class="highlight-item">
+                                <div class="highlight-circle">
+                                    <img src="IMAGES/HIGHLIGHT/Highlight Dua.jpeg" alt="Highlight Dua">
+                                </div>
+                                <span class="highlight-label">sunset</span>
+                            </div>
+                            <div class="highlight-item">
+                                <div class="highlight-circle">
+                                    <img src="IMAGES/HIGHLIGHT/Highlight Tiga.jpeg" alt="Highlight Tiga">
+                                </div>
+                                <span class="highlight-label">dump</span>
+                            </div>
+                            <div class="highlight-item">
+                                <div class="highlight-circle">
+                                    <img src="IMAGES/HIGHLIGHT/Highlight Empat.jpeg" alt="Highlight Empat">
+                                </div>
+                                <span class="highlight-label">3scape</span>
+                            </div>
+                            <div class="highlight-item">
+                                <div class="highlight-circle">
+                                    <img src="IMAGES/HIGHLIGHT/Highlight Lima.jpeg" alt="Friends">
+                                </div>
+                                <span class="highlight-label">idk?</span>
+                            </div>
+                            <div class="highlight-item">
+                                <div class="highlight-circle">
+                                    <img src="IMAGES/HIGHLIGHT/Highlight Enam.jpeg" alt="Friends">
+                                </div>
+                                <span class="highlight-label">memories</span>
+                            </div>
+                            <div class="highlight-item">
+                                <div class="highlight-circle">
+                                    <img src="IMAGES/HIGHLIGHT/Highlight tujuh.jpeg" alt="Friends">
+                                </div>
+                                <span class="highlight-label">paskib</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <nav class="profile-tabs">
+                <a href="#" class="active">
+                    <i class="bi bi-grid-3x3"></i>
+                    Post
+                </a>
+                <a href="#">
+                    <i class="bi bi-collection-play"></i>
+                    Reels
+                </a>
+                <a href="#">
+                    <i class="bi bi-bookmark"></i>
+                    Saved
+                </a>
+                <a href="#">
+                    <i class="bi bi-person-badge"></i>
+                    Tagged
+                </a>
+            </nav>
+
+            <section class="feed-container py-0">
+                <div class="flex flex-wrap gap-1">
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-1.jpeg" alt="Berdiri didepan mobil" class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-2.jpeg" alt="Background masjid Al-Karomah, Martapura"
+                                class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-3.jpeg" alt="Duduk di batang kayu" class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-4.jpeg" alt="Foto keluarga lebaran di ruang tamu" class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-5.jpeg" alt="Foto pernikahan Kak Obby dan Kak Rifai"
+                                class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-6.jpeg" alt="Foto keluarga lebaran di Banjarmasin"
+                                class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-7.jpeg" alt="Selfie mata pelajaran Bu Yuyun (Fisika)"
+                                class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-8.jpeg" alt="Emote andalan lanang XII IPA" class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-9.jpeg" alt="Foto bareng dengan ayah Hamdil" class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-10.jpeg" alt="Foto perdana setelah uts semester 1"
+                                class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-11.jpeg" alt="Foto di rumah Oid habis renang dan bakar-bakar"
+                                class="w-full">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-[calc(33.333%-0.334rem)] md:w-[calc(50%-0.5rem)]">
+                        <div class="feed-item">
+                            <img src="IMAGES/FEED/FEED-12.jpeg"
+                                alt="Foto di depan gedung G UMKT setelah selesai UAS semester 2" class="w-full">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <div class="flex flex-wrap justify-start gap-3 ml-10">
+                    <a href="#" class="no-underline text-gray-500">Meta</a>
+                    <a href="#" class="no-underline text-gray-500">About</a>
+                    <a href="#" class="no-underline text-gray-500">Blog</a>
+                    <a href="#" class="no-underline text-gray-500">Jobs</a>
+                    <a href="#" class="no-underline text-gray-500">Help</a>
+                    <a href="#" class="no-underline text-gray-500">API</a>
+                    <a href="#" class="no-underline text-gray-500">Privacy</a>
+                    <a href="#" class="no-underline text-gray-500">Terms</a>
+                    <a href="#" class="no-underline text-gray-500">Locations</a>
+                    <a href="#" class="no-underline text-gray-500">Instagram Lite</a>
+                    <a href="#" class="no-underline text-gray-500">Meta AI</a>
+                    <a href="#" class="no-underline text-gray-500">Meta AI Articles</a>
+                    <a href="#" class="no-underline text-gray-500">Threads</a>
+                    <a href="#" class="no-underline text-gray-500">Contact Uploading & Non-Users</a>
+                </div>
+
+                <div class="flex justify-center gap-3 mt-2">
+                    <a href="#" class="no-underline text-gray-500">Meta Verified</a>
+                    <a href="#" class="no-underline text-gray-500">Meta in Indonesia</a>
+                </div>
+
+                <div class="flex justify-center items-center mt-3 gap-3" x-data="{ openLang: false }">
+                    <div class="relative">
+                        <button @click="openLang = !openLang"
+                            class="border-0 bg-transparent text-xs text-gray-600 shadow-none cursor-pointer"
+                            type="button">
+                            English
+                        </button>
+                        <ul x-show="openLang" @click.away="openLang = false"
+                            class="absolute bottom-full left-0 mb-2 bg-white rounded shadow-lg border border-gray-200 py-2 text-xs w-40"
+                            style="display: none;">
+                            <li><a class="block px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                                    href="#">English</a></li>
+                            <li><a class="block px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline" href="#">Bahasa
+                                    Indonesia</a></li>
+                            <li><a class="block px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                                    href="#">Français</a></li>
+                            <li><a class="block px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline"
+                                    href="#">Deutsch</a></li>
+                            <li><a class="block px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline" href="#">日本語</a>
+                            </li>
+                            <li><a class="block px-4 py-2 hover:bg-gray-100 text-gray-800 no-underline" href="#">한국어</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p class="m-0 text-xs text-gray-600">&copy; 2025 Instagram from Meta</p>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.profile-tabs a').forEach(tab => {
+            tab.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelectorAll('.profile-tabs a').forEach(t => t.classList.remove('active'));
+
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
